@@ -1,0 +1,137 @@
+classDiagram
+    direction TB
+
+    %% ==========================================
+    %% MÓDULO: BIBLIOTECA (biblioteca)
+    %% ==========================================
+    namespace biblioteca {
+        class Main {
+            +main(String[] args)$ void
+        }
+
+        class BibliotecaService {
+            -Map~String, Livro~ livros
+            -Map~String, Usuario~ usuarios
+            -List~Emprestimo~ emprestimos
+            +BibliotecaService()
+            +salvarLivro(String id, String titulo, String autor) void
+            +excluirLivro(String id) void
+            +listarLivros() Collection~Livro~
+            +salvarUsuario(String tipo, String cpf, String nome, String email) void
+            +excluirUsuario(String cpf) void
+            +listarUsuarios() Collection~Usuario~
+            +emprestar(String idLivro, String cpf) LocalDate
+            +devolver(String idLivro) double
+            +listarEmprestados() List~Emprestimo~
+            +relatorioMaisEmprestados() void
+            -salvarDados() void
+            -carregarDados() void
+        }
+
+        class Emprestado {
+            <<interface>>
+            +emprestar() void
+            +devolver() void
+        }
+
+        class Livro {
+            -String id
+            -String titulo
+            -String autor
+            -boolean disponivel
+            +Livro(String id, String titulo, String autor, boolean disponivel)
+            +getId() String
+            +getTitulo() String
+            +setTitulo(String titulo) void
+            +getAutor() String
+            +setAutor(String autor) void
+            +isDisponivel() boolean
+            +emprestar() void
+            +devolver() void
+            +toString() String
+        }
+
+        class Usuario {
+            <<abstract>>
+            -String cpf
+            -String nome
+            -String email
+            +Usuario(String cpf, String nome, String email)
+            +getCpf() String
+            +getNome() String
+            +setNome(String nome) void
+            +getEmail() String
+            +setEmail(String email) void
+            +getPrazoDias()* int
+            +getTipo()* String
+            +criar(String tipo, String cpf, String nome, String email)$ Usuario
+            +toString() String
+        }
+
+        class Aluno {
+            +Aluno(String cpf, String nome, String email)
+            +getPrazoDias() int
+            +getTipo() String
+        }
+
+        class Professor {
+            +Professor(String cpf, String nome, String email)
+            +getPrazoDias() int
+            +getTipo() String
+        }
+
+        class Emprestimo {
+            <<record>>
+            +String idLivro
+            +String cpfUsuario
+            +LocalDate dataEmprestimo
+            +LocalDate dataPrevista
+            +boolean ativo
+        }
+
+        class Csv {
+            <<final>>
+            -Csv()
+            +linha(String... campos)$ String
+            -escapar(String valor)$ String
+            +analisar(String linha)$ List~String~
+        }
+    }
+
+    %% ==========================================
+    %% MÓDULO: ATIVIDADES POO (calcproblem)
+    %% ==========================================
+    namespace calcproblem {
+        class Calculadora {
+            -double valor
+            +Calculadora()
+            +somar(double numero) void
+            +subtrair(double numero) void
+            +multiplicar(double numero) void
+            +dividir(double numero) void
+            +getValor() double
+        }
+
+        class CalcMain["main (calcproblem)"] {
+            -Scanner sc
+            +main() void
+        }
+    }
+
+    %% ==========================================
+    %% RELACIONAMENTOS
+    %% ==========================================
+    Emprestado <|.. Livro : implements
+    Usuario <|-- Aluno : extends
+    Usuario <|-- Professor : extends
+    Usuario ..> Aluno : cria
+    Usuario ..> Professor : cria
+
+    Main ..> BibliotecaService : utiliza
+    BibliotecaService "1" o-- "*" Livro : gerencia
+    BibliotecaService "1" o-- "*" Usuario : gerencia
+    BibliotecaService "1" o-- "*" Emprestimo : registra
+    Emprestimo "*" --> "1" Livro : referencia (idLivro)
+    Emprestimo "*" --> "1" Usuario : referencia (cpfUsuario)
+
+    CalcMain ..> Calculadora : instancia
