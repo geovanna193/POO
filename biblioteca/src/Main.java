@@ -1,4 +1,4 @@
-package biblioteca;
+package biblioteca.src;
 
 import biblioteca.service.BibliotecaService;
 import java.util.Scanner;
@@ -65,5 +65,6 @@ public class Main {
                 System.out.println("Erro: " + e.getMessage());
             }
         }
+        sc.close();
     }
 }

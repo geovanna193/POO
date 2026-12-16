@@ -1,4 +1,4 @@
-package biblioteca.model;
+package biblioteca.src.model;
 
 import java.time.LocalDate;
 

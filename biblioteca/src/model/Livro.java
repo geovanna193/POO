@@ -1,4 +1,4 @@
-package biblioteca.model;
+package biblioteca.src.model;
 
 public class Livro implements Emprestado {
     private String id;

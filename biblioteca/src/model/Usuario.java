@@ -1,4 +1,4 @@
-package biblioteca.model;
+package biblioteca.src.model;
 
 public abstract class Usuario {
     private String cpf;
