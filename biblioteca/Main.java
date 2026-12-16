@@ -7,7 +7,6 @@ public class Main {
     public static void main(String[] args) {
         BibliotecaService service = new BibliotecaService();
         Scanner sc = new Scanner(System.in);
-
         while (true) {
             System.out.println("\n1-Cadastrar/Editar Livro | 2-Listar/Excluir Livro | 3-Cadastrar/Editar Usuário");
             System.out.println("4-Listar/Excluir Usuário | 5-Emprestar | 6-Devolver | 7-Relatórios | 0-Sair");
